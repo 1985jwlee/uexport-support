@@ -15,7 +15,7 @@ your project's `Assets/` folder:
 │   │       ├── images_manifest.json
 │   │       └── extraction_report.json
 │   └── Screens/ …
-└── UExport.ReactNative/     ← stage 2: React Native code
+└── UExport.AppScreens/     ← stage 2: React Native code
     ├── ConfirmPanelView.generated.tsx
     ├── ConfirmPanelView.tsx
     └── …
@@ -48,10 +48,10 @@ The files are plain JSON. Their field names are readable and are not a stable pu
 | Number | Meaning |
 |---|---|
 | **extracted** | Prefabs written to `UExport/`. |
-| **skipped** | With **Export All Views**: prefabs that do not inherit `UGUIExportBehaviour`. With **Export All (no contract filter)** this is normally 0. |
+| **skipped** | With **Export All Views**: prefabs that do not inherit `UNativeBehaviour`. With **Export All (no contract filter)** this is normally 0. |
 | **failed** | Prefabs that could not be read. The reason is in the Console and in `project_report.json`. |
 
-## Stage 2 — React Native code, in `UExport.ReactNative/`
+## Stage 2 — React Native code, in `UExport.AppScreens/`
 
 Stage 2 reads `UExport/` and writes, for each prefab, two files in one flat folder:
 

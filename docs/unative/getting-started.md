@@ -33,29 +33,29 @@ This page takes you from an empty project to a screen running in React Native. I
    those eight screens and reports the other eight Basic Panels prefabs as skipped. To export every prefab, use
    **Export All (no contract filter)**.
 
-After the editor recompiles you will see a new **Tools > UExport** menu with four entries:
+After the editor recompiles you will see a new **Tools > UExport > UNative** menu with four entries:
 
 | Menu entry | What it does |
 |---|---|
-| **Export All Views** | Stage 1 for the prefabs that inherit `UGUIExportBehaviour` (see below). |
+| **Export All Views** | Stage 1 for the prefabs that inherit `UNativeBehaviour` (see below). |
 | **Export All (no contract filter)** | Stage 1 for **every** prefab in the project. |
-| **Export React Native** | Stage 2: reads the stage 1 result and writes the React Native code. |
+| **Export App Screens** | Stage 2: reads the stage 1 result and writes the React Native code. |
 | **Open Output Folder** | Reveals the `UExport/` folder. |
 
 ## Export your first screen
 
 ### 1. Mark the prefabs you want
 
-**Export All Views** only picks up prefabs whose script inherits `UGUIExportBehaviour`. That script is your *contract*: its
+**Export All Views** only picks up prefabs whose script inherits `UNativeBehaviour`. That script is your *contract*: its
 public fields and methods are what the generated screen can read and call, and the UI events you wired in Unity
 (for example a Button's `OnClick`) become the handlers of the generated screen.
 
-- Starting from scratch: make your view script inherit `UGUIExportBehaviour` and add it to the root of the prefab.
+- Starting from scratch: make your view script inherit `UNativeBehaviour` and add it to the root of the prefab.
 - Just want to see what happens to a prefab you already have: use **Export All (no contract filter)**.
 
 ### 2. Run stage 1 — extract
 
-Choose **Tools > UExport > Export All Views**. A dialog reports the result:
+Choose **Tools > UExport > UNative > Export All Views**. A dialog reports the result:
 
 ```
 Extracted 5 / skipped 17 / failed 0
@@ -71,15 +71,15 @@ If you see *"No prefab inherits the contract"*, nothing matched; see [troublesho
 
 ### 3. Run stage 2 — generate React Native code
 
-Choose **Tools > UExport > Export React Native**. A second dialog reports the result:
+Choose **Tools > UExport > UNative > Export App Screens**. A second dialog reports the result:
 
 ```
 Written 22 / owned preserved 0 / failed 0 / collisions 0 / write failures 0
 IR: <your project>/UExport
-Output: <your project>/UExport.ReactNative
+Output: <your project>/UExport.AppScreens
 ```
 
-The code is written to **`UExport.ReactNative/`**, a folder next to `Assets/`. Each prefab produces two files — see
+The code is written to **`UExport.AppScreens/`**, a folder next to `Assets/`. Each prefab produces two files — see
 [output](output.md) for exactly what is in them and what each number in the dialog means.
 
 ### 4. Use the screen in your app
@@ -87,7 +87,7 @@ The code is written to **`UExport.ReactNative/`**, a folder next to `Assets/`. E
 The package does **not** include a React Native app. Create your own (Expo is the tested path, for example
 `npx create-expo-app`), and add `expo-blur` if you use the glass effect.
 
-1. Copy the `.tsx` files you want from `UExport.ReactNative/` into your React Native app's source folder.
+1. Copy the `.tsx` files you want from `UExport.AppScreens/` into your React Native app's source folder.
 2. Render the screen:
 
 ```tsx

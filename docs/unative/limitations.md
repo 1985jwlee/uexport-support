@@ -26,7 +26,7 @@ This page lists what the converter deliberately does **not** handle. These are s
 ## Images and fonts
 
 **Exporting from the Unity menu does not draw images and does not apply custom fonts.** The stage 2 menu command
-(**Tools > UExport > Export React Native**) renders layout, colors, text, controls and animation, but it does not pass the
+(**Tools > UExport > UNative > Export App Screens**) renders layout, colors, text, controls and animation, but it does not pass the
 sprite and font information to the renderer.
 
 - **Symptom:** a node that shows a sprite becomes a plain colored rectangle (the color of its `Image`), and every `Text` uses the
